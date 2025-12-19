@@ -10,7 +10,7 @@ def couper(w,h,cx,cy, image:Image.Image, imag_copy:Image.Image):
     
     draw = ImageDraw.Draw(imag_copy)
     
-    draw.rectangle([(l,t),(r,b)], outline="red", width=20)
+    draw.rectangle([(l,t),(r,b)], outline="red", width=5)
  
     
     return image.crop((l,t,r,b))
