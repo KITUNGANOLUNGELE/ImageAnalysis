@@ -4,7 +4,7 @@ from utils.imageProcessor import couper, imageRGB
 import matplotlib.pyplot as plt
 import numpy as np
 import math
-
+import pandas as pd
 
 st.set_page_config("Image analyse", None, layout="wide")
 st.sidebar.write("Charger une image ici : ")
@@ -105,5 +105,17 @@ if image:
                     
                     res = Image.new("RGB", (200,200), (mean_reds, mean_g, mean_b))
                     st.sidebar.image(res)
+                    r_arr = np.array(r).flatten()
+                    g_arr = np.array(g).flatten()
+                    b_arr = np.array(b).flatten()
+
+                    df = pd.DataFrame({
+                        "Rouge": np.bincount(r_arr, minlength=256),
+                        "Vert": np.bincount(g_arr, minlength=256),
+                        "Bleu": np.bincount(b_arr, minlength=256),
+                    })
+
+                    st.bar_chart(df)
+                    
     except Exception as e:
         st.warning("L'image doit faire au moins la taille 10X10")       
