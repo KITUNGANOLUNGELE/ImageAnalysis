@@ -91,7 +91,7 @@ if image:
                     
                     
                     fig3, ax3 = plt.subplots()   
-                    ax3.imshow(b, cmap='Blues')
+                    ax3.imshow(b, cmap='Blues') 
                     ax3.axis('off')
                     
                     mean_b = math.ceil(float(np.array(b).mean()))
