@@ -96,6 +96,11 @@ if image:
                     
                     mean_b = math.ceil(float(np.array(b).mean()))
                     st.code(f"RGB({mean_reds}, {mean_g}, {mean_b})")
+                    st.dataframe(pd.DataFrame({
+                        "R" : np.array([mean_reds]),
+                        "G" : np.array([mean_g]),
+                        "B" : np.array([mean_b])
+                    }))
                     
                     with col_im_3.container():
                         st.title("B")
