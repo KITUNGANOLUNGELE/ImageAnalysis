@@ -6,6 +6,7 @@ import numpy as np
 import math
 import pandas as pd
 
+
 st.set_page_config("Image analyse", None, layout="wide")
 st.sidebar.write("Charger une image ici : ")
 st.title("Analyse Image")
@@ -94,7 +95,7 @@ if image:
                     ax3.axis('off')
                     
                     mean_b = math.ceil(float(np.array(b).mean()))
-                    
+                    st.code(f"RGB({mean_reds}, {mean_g}, {mean_b})")
                     
                     with col_im_3.container():
                         st.title("B")
