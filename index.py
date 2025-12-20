@@ -95,7 +95,9 @@ if image:
                     ax3.axis('off')
                     
                     mean_b = math.ceil(float(np.array(b).mean()))
+                    st.write("rgb")
                     st.code(f"RGB({mean_reds}, {mean_g}, {mean_b})")
+                    st.write("Dataframe rgb")
                     st.dataframe(pd.DataFrame({
                         "R" : np.array([mean_reds]),
                         "G" : np.array([mean_g]),
